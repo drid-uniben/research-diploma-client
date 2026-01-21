@@ -141,12 +141,12 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/help" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
+                  <Link href="mailto:drid@uniben.edu" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
                     Help Center
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
+                  <Link href="mailto:drid@uniben.edu" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
                     Contact
                   </Link>
                 </li>

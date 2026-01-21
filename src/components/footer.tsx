@@ -105,11 +105,11 @@ export default function Footer() {
                     Curriculum
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link href="/about-course#lecturers" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
                     Faculty
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link href="/about-course#faq" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
                     FAQ
@@ -121,7 +121,7 @@ export default function Footer() {
               <h3 className="text-xl font-extrabold mb-6">Resources</h3>
               <ul className="space-y-4 text-white/85">
                 <li>
-                  <Link href="/reviews" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
+                  <Link href="#reviews" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
                     Reviews
                   </Link>
                 </li>
@@ -140,16 +140,20 @@ export default function Footer() {
                     Terms of Use
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link href="/help" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
                     Help Center
                   </Link>
-                </li>
+                </li> */}
                 <li>
-                  <Link href="/contact" className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100">
-                    Contact
-                  </Link>
-                </li>
+  <a
+    href="mailto:drid@uniben.edu"
+    className="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/75 after:transition-transform after:duration-300 after:ease-in-out hover:after:scale-x-100"
+  >
+    Contact
+  </a>
+</li>
+
                 <li>
                   <Link
                     href="https://www.linkedin.com/company/directorate-of-research-innovation-and-development-uniben/"

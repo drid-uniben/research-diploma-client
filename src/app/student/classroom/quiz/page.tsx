@@ -119,7 +119,8 @@ export default function QuizPage() {
   };
 
   const score = calculateScore();
-  const passed = score >= 3; // 60% pass rate
+  // const passed = score >= 3; // 60% pass rate
+
 
   if (showReview) {
     return (

@@ -114,7 +114,7 @@ export default function Dashboard() {
 
   const centerTextPlugin = {
     id: 'centerText',
-    beforeDraw: (chart: any) => {
+    beforeDraw: (chart: ChartJS) => {
       const { ctx, width, height } = chart
       ctx.restore()
 

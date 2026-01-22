@@ -1,17 +1,15 @@
 'use client';
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { ChevronLeft, ChevronDown, ChevronUp, LockKeyhole, TvMinimalPlay, Menu } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { ChevronDown, ChevronUp, LockKeyhole, TvMinimalPlay } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Toaster, toast } from 'sonner';
 import ClassroomTabs from '@/components/student/ClassroomTabs';
 
 function ClassroomLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const [showModules, setShowModules] = useState(false);
   const [expandedModule, setExpandedModule] = useState('Module 7: Data Analysis & Visualization');
   const [isMobile, setIsMobile] = useState(false);
 

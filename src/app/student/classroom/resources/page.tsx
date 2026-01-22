@@ -16,6 +16,7 @@ export default function ResourcesPage() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  /*
   const resources = [
     {
       id: 1,
@@ -39,6 +40,7 @@ export default function ResourcesPage() {
       icon: '📄',
     },
   ];
+  */
 
   // Mobile Layout
   if (isMobile) {

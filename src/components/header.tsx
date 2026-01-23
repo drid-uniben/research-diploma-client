@@ -4,6 +4,7 @@ import React, { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
+import { useRouter } from "next/navigation"
 import { Menu, X, User } from 'lucide-react'
 import {
   Tooltip,
@@ -22,6 +23,7 @@ const nav = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const router = useRouter()
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -61,11 +63,12 @@ export default function Header() {
 
           <div className="hidden md:flex">
             <button
-              aria-label="User"
-              className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
-            >
-              <User className="h-5 w-5 text-gray-900" />
-            </button>
+      className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+      aria-label="User"
+      onClick={() => router.push("/waitlist")}
+    >
+      <User className="h-5 w-5 text-gray-700" />
+    </button>
           </div>
 
           <button
@@ -101,9 +104,13 @@ export default function Header() {
                 ))}
               </TooltipProvider>
               <div className="px-3 py-2">
-                <button className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors" aria-label="User">
-                  <User className="h-5 w-5 text-gray-700" />
-                </button>
+                <button
+      className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+      aria-label="User"
+      onClick={() => router.push("/waitlist")}
+    >
+      <User className="h-5 w-5 text-gray-700" />
+    </button>
               </div>
             </div>
           </div>

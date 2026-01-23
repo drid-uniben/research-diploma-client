@@ -75,19 +75,35 @@ export default function Page() {
                 }
               </motion.p>
               <motion.div 
-                className="mt-8"
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.6 }}
-              >
-                <motion.a
-                  href="auth/register"
-                  className="inline-flex items-center justify-center rounded-md bg-[#800080] hover:bg-[#690069] text-white font-semibold px-6 md:px-8 py-3 md:py-4 transition-colors shadow-lg"
-                  {...buttonHover}
-                >
-                  {"REGISTER NOW"}
-                </motion.a>
-              </motion.div>
+                className="mt-8 w-full max-w-md"
+  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.6 }}
+>
+  <form
+    className="flex flex-col gap-4"
+    onSubmit={(e) => e.preventDefault()}
+  >
+    <input
+      type="text"
+      placeholder="Your name"
+      className="w-full rounded-md border border-[#800080] px-4 py-3 text-sm text-black text-left focus:outline-none focus:ring-2 focus:ring-[#800080] bg-white/50"
+    />
+
+    <input
+      type="email"
+      placeholder="Your email"
+      className="w-full rounded-md border border-[#800080] px-4 py-3 text-sm text-black text-left focus:outline-none focus:ring-2 focus:ring-[#800080] bg-white/50"
+    />
+
+    <button
+      type="submit"
+      className="inline-flex items-center justify-center rounded-md bg-[#800080] hover:bg-[#690069] text-white font-semibold px-6 md:px-8 py-3 md:py-4 shadow-lg"
+    >
+      Join waitlist
+    </button>
+  </form>
+</motion.div>
             </motion.div>
 
             {/* Hero Illustration */}
@@ -256,7 +272,7 @@ export default function Page() {
       </section>
 
       {/* What learners are saying */}
-      <section className="py-16 md:py-20 lg:py-24">
+      <section className="py-16 md:py-20 lg:py-24" id="reviews">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2 
             className="text-center text-3xl md:text-4xl font-extrabold text-[#1F1F1F]"
@@ -273,9 +289,9 @@ export default function Page() {
             whileInView="whileInView"
             viewport={{ once: true, margin: "-50px" }}
           >
-            <TestimonialCard name="Royal O." />
-            <TestimonialCard name="Caleb U." />
-            <TestimonialCard name="Joseph O." />
+            <TestimonialCard name="Royal O." message="The platform is really easy to navigate. I can access my courses, submit assignments, and track my progress without getting confused. It makes studying a lot less stressful." />
+            <TestimonialCard name="Caleb U." message="I like how everything is in one place — lectures, quizzes, and resources. The mobile experience is smooth too, so I can study on my phone when I’m not with my laptop." />
+            <TestimonialCard name="Joseph O." message="The dashboard makes it easy to see what I need to do next. Having clear progress indicators and active discussions kept me motivated and made learning feel less isolated." />
           </motion.div>
 
           <motion.div 
@@ -333,51 +349,82 @@ export default function Page() {
       </section>
 
       {/* Final CTA */}
-      <section id="register" className="py-16 md:py-20 lg:py-24">
-        <motion.div 
-          className="max-w-3xl mx-auto text-center px-4 sm:px-6 lg:px-8"
-          {...fadeInUp}
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1F1F1F]">
-            {"Ready to start learning with DRID?"}
-          </h2>
-          <p className="mt-3 text-gray-700 text-lg">
-            {
-              "Join a growing community of learners across Nigeria. Gain skills. Earn certificates. Grow your future."
-            }
-          </p>
-          <motion.div 
-            className="mt-8 space-y-5"
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="whileInView"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            <motion.div variants={staggerItem}>
-              <motion.a
-                href="auth/register"
-                className="inline-flex items-center justify-center rounded-md bg-[#800080] hover:bg-[#690069] text-white font-semibold px-8 py-4 transition-colors shadow-lg"
-                {...buttonHover}
-              >
-                {"REGISTER NOW"}
-              </motion.a>
-            </motion.div>
+      <section
+  id="register"
+  className="py-16 md:py-20 lg:py-24 flex justify-center items-center text-center"
+>
+  <motion.div
+    className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center"
+    {...fadeInUp}
+    viewport={{ once: true, margin: "-100px" }}
+  >
+    <h2 className="text-3xl md:text-4xl font-extrabold text-[#1F1F1F]">
+      Ready to start learning with DRID?
+    </h2>
 
-            <motion.div className="text-gray-600" variants={staggerItem}>
-              <p className="mb-3">{"Not sure yet?"}</p>
-              <motion.a
-                href="/about-course#curriculum"
-                className="inline-flex items-center rounded-md border-2 border-[#800080] text-[#800080] px-6 py-3 font-semibold hover:bg-[#800080] hover:text-white transition-colors"
-                {...buttonHover}
-              >
-                {"View Full Curriculum"}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </motion.a>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-      </section>
+    <p className="mt-3 text-gray-700 text-lg max-w-2xl">
+      Join a growing community of learners across Nigeria. Gain skills. Earn
+      certificates. Grow your future.
+    </p>
+
+    <motion.div
+      className="mt-8 w-full flex flex-col items-center space-y-6"
+      variants={staggerContainer}
+      initial="initial"
+      whileInView="whileInView"
+      viewport={{ once: true, margin: "-50px" }}
+    >
+      {/* Form */}
+      <motion.div
+        className="w-full max-w-md"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.6,
+          delay: shouldReduceMotion ? 0 : 0.6,
+        }}
+      >
+        <form
+          className="flex flex-col gap-4 items-center"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <input
+            type="text"
+            placeholder="Your name"
+            className="w-full rounded-md border border-[#800080] px-4 py-3 text-sm text-black text-left focus:outline-none focus:ring-2 focus:ring-[#800080]"
+          />
+
+          <input
+            type="email"
+            placeholder="Your email"
+            className="w-full rounded-md border border-[#800080] px-4 py-3 text-sm text-black text-left focus:outline-none focus:ring-2 focus:ring-[#800080]"
+          />
+
+          <button
+            type="submit"
+            className="w-full inline-flex items-center justify-center rounded-md bg-[#800080] hover:bg-[#690069] text-white font-semibold px-6 py-3 md:py-4 shadow-lg"
+          >
+            Join waitlist
+          </button>
+        </form>
+      </motion.div>
+
+      {/* Curriculum CTA */}
+      <motion.div className="text-gray-600 text-center" variants={staggerItem}>
+        <p className="mb-3">Not sure yet?</p>
+        <motion.a
+          href="/about-course#curriculum"
+          className="inline-flex items-center rounded-md border-2 border-[#800080] text-[#800080] px-6 py-3 font-semibold hover:bg-[#800080] hover:text-white transition-colors"
+          {...buttonHover}
+        >
+          View Full Curriculum
+          <ArrowRight className="ml-2 h-5 w-5" />
+        </motion.a>
+      </motion.div>
+    </motion.div>
+  </motion.div>
+</section>
+
       </div>
       <Footer />
     </div>
@@ -429,7 +476,13 @@ function ModuleCard({
   )
 }
 
-function TestimonialCard({ name }: { name: string }) {
+function TestimonialCard({
+  name,
+  message,
+}: {
+  name: string
+  message: string
+}) {
   const shouldReduceMotion = useReducedMotion()
   
   const staggerItem = {
@@ -451,7 +504,7 @@ function TestimonialCard({ name }: { name: string }) {
     >
       <Quote className="h-6 w-6 text-[#800080] mb-4" />
       <p className="text-gray-700 leading-relaxed">
-        {"Lorem ipsum dolor sit amet consectetur. Faucibus lectus lacus nunc eget pretium ipsum cras interdum turpis."}
+        {message}
       </p>
       <p className="mt-6 font-semibold text-[#1F1F1F]">{"— "}{name}</p>
     </motion.div>

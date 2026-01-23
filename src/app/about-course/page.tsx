@@ -288,7 +288,7 @@ export default function AboutCoursePage() {
 
       {/* Meet Your Lecturers */}
       <div className="bg-gradient-to-br from-gray-50 to-purple-50">
-        <section id="lecturers" className="py-16 md:py-20 lg:py-24">
+        {/* <section id="lecturers" className="py-16 md:py-20 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h2 className="text-3xl md:text-4xl font-extrabold text-[#1F1F1F]">Meet Your Lecturers</h2>
@@ -296,7 +296,7 @@ export default function AboutCoursePage() {
             </div>
             <LecturerCarousel />
           </div>
-        </section>
+        </section> */}
       
 
       {/* Certification & FAQ */}
